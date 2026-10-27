@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Skill Gap Analysis</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px gray;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .skill {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .matched {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .missing {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📊 Skill Gap Analysis</h1>
+
+        <p>
+            <b>Recommended Career:</b>
+            {{ career }}
+        </p>
+
+        <p>
+            <b>Skill Match:</b>
+            {{ match_percentage }}%
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>✅ Your Matching Skills</h2>
+
+        {% if matched_skills %}
+
+            {% for skill in matched_skills %}
+
+                <div class="skill matched">
+                    ✔ {{ skill }}
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No matching skills found.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>❌ Skills You Need to Improve</h2>
+
+        {% if missing_skills %}
+
+            {% for skill in missing_skills %}
+
+                <div class="skill missing">
+                    ⚠ {{ skill }}
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                🎉 You have all the required skills!
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <a href="/dashboard" class="button">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

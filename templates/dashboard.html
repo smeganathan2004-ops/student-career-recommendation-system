@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: #ffffff;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.15);
+        }
+
+        .header h1 {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            line-height: 1.4;
+        }
+
+        /* ===== LOGOUT BUTTON ===== */
+        .logout-top {
+            display: inline-block;
+            background: #dc2626;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.25s ease,
+                        transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .logout-top:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(220, 38, 38, 0.2);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        /* ===== WELCOME SECTION ===== */
+        .welcome {
+            background: #ffffff;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .welcome h2 {
+            color: #0f172a;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .welcome > p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* ===== STUDENT PROFILE ===== */
+        .profile {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .profile-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .profile-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(15, 23, 42, 0.07);
+        }
+
+        .profile-box strong {
+            display: block;
+            color: #475569;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 32px 0 20px;
+        }
+
+        /* ===== CAREER TOOLS GRID ===== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        /* ===== FEATURE CARDS ===== */
+        .card {
+            position: relative;
+            background: #ffffff;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease;
+            overflow-wrap: anywhere;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+        }
+
+        .card h3 {
+            color: #0f172a;
+            font-size: 19px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            background: #eff6ff;
+            border-radius: 14px;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .button,
+        .recommend-btn {
+            display: inline-block;
+            padding: 12px 19px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.25s ease,
+                        transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .button:hover,
+        .recommend-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(37, 99, 235, 0.22);
+        }
+
+        .button:focus-visible,
+        .recommend-btn:focus-visible,
+        .logout-top:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 50px;
+            padding: 25px 15px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .footer p + p {
+            margin-top: 5px;
+        }
+
+        /* ===== TABLET RESPONSIVENESS ===== */
+        @media (max-width: 900px) {
+            .container {
+                width: 92%;
+            }
+
+            .welcome {
+                padding: 24px;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* ===== MOBILE RESPONSIVENESS ===== */
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 21px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 22px auto;
+            }
+
+            .welcome {
+                padding: 20px;
+            }
+
+            .welcome h2 {
+                font-size: 21px;
+            }
+
+            .section-title {
+                font-size: 22px;
+                margin-top: 25px;
+            }
+
+            .profile {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .button,
+            .recommend-btn {
+                max-width: 100%;
+            }
+
+            .footer {
+                margin-top: 30px;
+                padding: 20px 12px;
+            }
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <h1>
+            🎓 Student Career Recommendation System
+        </h1>
+
+        <a href="/logout" class="logout-top">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <!-- WELCOME AND STUDENT PROFILE -->
+        <div class="welcome">
+
+            <h2>
+                Welcome, {{ student.name }} 👋
+            </h2>
+
+            <p>
+                Explore your skills and discover the
+                career path that best matches your profile.
+            </p>
+
+            <!-- PROFILE INFORMATION -->
+            <div class="profile">
+
+                <div class="profile-box">
+
+                    <strong>
+                        📧 Email
+                    </strong>
+
+                    {{ student.email }}
+
+                </div>
+
+                <div class="profile-box">
+
+                    <strong>
+                        🎓 Degree
+                    </strong>
+
+                    {{ student.degree }}
+
+                </div>
+
+                <div class="profile-box">
+
+                    <strong>
+                        ❤️ Career Interest
+                    </strong>
+
+                    {{ student.interest }}
+
+                </div>
+
+                <div class="profile-box">
+
+                    <strong>
+                        💼 Experience
+                    </strong>
+
+                    {{ student.experience }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CAREER TOOLS -->
+        <h2 class="section-title">
+            🚀 Career Tools
+        </h2>
+
+        <div class="features">
+
+            <!-- CAREER RECOMMENDATION -->
+            <div class="card">
+
+                <div class="card-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Career Recommendation
+                </h3>
+
+                <p>
+                    Get an AI-based career recommendation
+                    based on your skills and interests.
+                </p>
+
+                <a href="/recommend" class="button">
+                    Get Recommendation →
+                </a>
+
+            </div>
+
+            <!-- SKILLS -->
+            <div class="card">
+
+                <div class="card-icon">
+                    🛠️
+                </div>
+
+                <h3>
+                    My Skills
+                </h3>
+
+                <p>
+                    Select or update your technical skills
+                    to improve your career recommendation.
+                </p>
+
+                <a href="/skills" class="button">
+                    Manage Skills →
+                </a>
+
+            </div>
+
+            <!-- SKILL GAP ANALYSIS -->
+            <div class="card">
+
+                <div class="card-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Skill Gap Analysis
+                </h3>
+
+                <p>
+                    Find the skills you already have and
+                    identify the skills you need to improve.
+                </p>
+
+                <a href="/skill-gap" class="button">
+                    Check Skill Gap →
+                </a>
+
+            </div>
+
+            <!-- RECOMMENDATION HISTORY -->
+            <div class="card">
+
+                <div class="card-icon">
+                    🕐
+                </div>
+
+                <h3>
+                    Recommendation History
+                </h3>
+
+                <p>
+                    View your previous career recommendations
+                    and match percentages.
+                </p>
+
+                <a href="/history" class="button">
+                    View History →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+        <p>
+            AI-Based Student Skill &amp; Career Recommendation System
+        </p>
+
+        <p>
+            © 2026 Student Career System
+        </p>
+
+    </div>
+
+</body>
+
+</html>
