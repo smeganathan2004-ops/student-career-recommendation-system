@@ -38,7 +38,59 @@
 
 # \- MySQL Database Integration
 
-# 
+
+
+## \## Screenshots
+
+
+
+### 1\. Home Page
+
+&#x20; !\[Home Page](screenshots/homepage.png)
+
+
+
+
+
+
+
+#### 2\. Student Registration
+
+&#x20; !\[Student Registration](screenshots/student-register.png)
+
+
+
+
+
+#### 3\. Student Login
+
+&#x20; !\[Student Login](screenshots/student-login.png)
+
+#### 
+
+#### 4\. Student Dashboard
+
+&#x20; !\[Student Dashboard](screenshots/student-dashboard.png)
+
+
+
+
+
+#### 5\. Career Recommendation Results
+
+&#x20; !\[Career Recommendation Results](screenshots/career-recommendations.png)
+
+
+
+
+
+#### 6\. Admin Dashboard
+
+&#x20;  !\[Admin Dashboard](screenshots/admin-dashboard.png)
+
+
+
+
 
 # \## Technologies Used
 
@@ -264,5 +316,5 @@
 
 # 
 
-# ⭐ If you find this project useful, consider giving it a star!
+# ⭐ If you find this project useful, consider giving it a star!	
 
