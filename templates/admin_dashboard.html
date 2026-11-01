@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+
+    <style>
+
+        /* ===== GLOBAL STYLING ===== */
+
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+
+        /* ===== HEADER ===== */
+
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            color: white;
+            padding: 22px 5%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+
+        /* ===== LOGOUT BUTTON ===== */
+
+        .logout {
+            display: inline-block;
+            background: #ef4444;
+            color: white;
+            text-decoration: none;
+
+            padding: 11px 23px;
+
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .logout:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(239, 68, 68, 0.25);
+        }
+
+
+        /* ===== CONTAINER ===== */
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+
+        /* ===== STATS ===== */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+
+            gap: 22px;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* ===== STATISTIC CARDS ===== */
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+
+            background: white;
+
+            padding: 28px 20px;
+
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 4px;
+
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.10);
+        }
+
+        .stat-card > div {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h2 {
+            font-size: 36px;
+            color: #2563eb;
+            font-weight: 750;
+            margin: 8px 0;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0;
+
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+
+        /* ===== TABLE CARD ===== */
+
+        .card {
+            background: white;
+
+            padding: 28px;
+
+            margin-bottom: 28px;
+
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+
+            overflow-x: auto;
+        }
+
+        .card h2 {
+            color: #0f172a;
+            font-size: 21px;
+            font-weight: 700;
+
+            margin: 0 0 20px;
+
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaf0f8;
+        }
+
+
+        /* ===== TABLE ===== */
+
+        table {
+            width: 100%;
+            min-width: 650px;
+
+            border-collapse: separate;
+            border-spacing: 0;
+
+            margin-top: 12px;
+
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 15px 16px;
+
+            border-bottom: 1px solid #e8edf4;
+
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-top-left-radius: 7px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 7px;
+        }
+
+        td {
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        table tr {
+            transition: background 0.2s ease;
+        }
+
+        table tr:hover {
+            background: #eff6ff;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        /* ===== EMPTY STATE ===== */
+
+        .card > p {
+            background: #f8fafc;
+            color: #64748b;
+
+            padding: 18px;
+
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+
+            text-align: center;
+
+            margin-top: 10px;
+        }
+
+
+        /* ===== FOOTER ===== */
+
+        .footer {
+            text-align: center;
+
+            padding: 25px 15px;
+
+            color: #64748b;
+            background: white;
+
+            border-top: 1px solid #e2e8f0;
+
+            font-size: 13px;
+
+            margin-top: 40px;
+        }
+
+
+        /* ===== TABLET RESPONSIVENESS ===== */
+
+        @media (max-width: 1000px) {
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+        }
+
+
+        /* ===== MOBILE RESPONSIVENESS ===== */
+
+        @media (max-width: 600px) {
+
+            .header {
+                padding: 20px;
+
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .stat-card {
+                padding: 22px 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 32px;
+            }
+
+            .card {
+                padding: 18px;
+                margin-bottom: 22px;
+            }
+
+            .card h2 {
+                font-size: 18px;
+            }
+
+            th,
+            td {
+                padding: 12px;
+            }
+
+            .footer {
+                padding: 20px 12px;
+                font-size: 12px;
+            }
+
+        }
+
+
+        /* ===== ACCESSIBILITY ===== */
+
+        .logout:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>
+        👨‍💻 Admin Dashboard
+    </h1>
+
+
+    <a href="/admin-logout"
+       class="logout">
+
+        Logout
+
+    </a>
+
+</div>
+
+
+
+<div class="container">
+
+
+    <!-- ================= STATS ================= -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <div>
+                👨‍🎓
+            </div>
+
+            <h2>
+                {{ students|length }}
+            </h2>
+
+            <p>
+                Total Students
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div>
+                🎯
+            </div>
+
+            <h2>
+                {{ careers|length }}
+            </h2>
+
+            <p>
+                Available Careers
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div>
+                📚
+            </div>
+
+            <h2>
+                {{ courses|length }}
+            </h2>
+
+            <p>
+                Available Courses
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div>
+                📊
+            </div>
+
+            <h2>
+                {{ history|length }}
+            </h2>
+
+            <p>
+                Recommendations
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================= STUDENTS ================= -->
+
+    <div class="card">
+
+        <h2>
+            👨‍🎓 Registered Students
+        </h2>
+
+
+        {% if students %}
+
+        <table>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Degree</th>
+                <th>Interest</th>
+
+            </tr>
+
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>
+                    {{ student.id }}
+                </td>
+
+                <td>
+                    {{ student.name }}
+                </td>
+
+                <td>
+                    {{ student.email }}
+                </td>
+
+                <td>
+                    {{ student.degree }}
+                </td>
+
+                <td>
+                    {{ student.interest }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>
+            No students registered.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- ================= CAREERS ================= -->
+
+    <div class="card">
+
+        <h2>
+            🎯 Available Careers
+        </h2>
+
+
+        {% if careers %}
+
+        <table>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Career</th>
+                <th>Required Skills</th>
+
+            </tr>
+
+
+            {% for career in careers %}
+
+            <tr>
+
+                <td>
+                    {{ career.id }}
+                </td>
+
+                <td>
+                    {{ career.career_name }}
+                </td>
+
+                <td>
+                    {{ career.required_skills }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>
+            No careers available.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- ================= HISTORY ================= -->
+
+    <div class="card">
+
+        <h2>
+            📊 Recommendation History
+        </h2>
+
+
+        {% if history %}
+
+        <table>
+
+            <tr>
+
+                <th>Student</th>
+                <th>Email</th>
+                <th>Career</th>
+                <th>Match %</th>
+                <th>Date</th>
+
+            </tr>
+
+
+            {% for item in history %}
+
+            <tr>
+
+                <td>
+                    {{ item.name }}
+                </td>
+
+                <td>
+                    {{ item.email }}
+                </td>
+
+                <td>
+                    {{ item.career }}
+                </td>
+
+                <td>
+                    {{ item.match_percentage }}%
+                </td>
+
+                <td>
+                    {{ item.recommended_date }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>
+            No recommendation history available.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+
+
+<div class="footer">
+
+    AI-Based Student Skill & Career Recommendation System
+
+</div>
+
+
+</body>
+
+</html>
